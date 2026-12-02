@@ -29,7 +29,7 @@ A modern, high-performance, and fully responsive e-commerce web application buil
 
 ## 📁 Project Structure
 
-
+```text
 ├── docs/                  # UX documentation & design justification
 │   ├── UX_AUDIT.md        # Audit of legacy site friction points
 │   └── UX_RATIONALE.md    # Scientific Laws of UX applied to the redesign
@@ -44,7 +44,7 @@ A modern, high-performance, and fully responsive e-commerce web application buil
 ├── index.html             # Main HTML entry with Google Fonts & SEO meta tags
 ├── package.json           # Project dependencies and build scripts
 └── README.md              # Project overview and setup instructions
-
+```
 
 ---
 
