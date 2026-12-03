@@ -1,97 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { brands } from "../constants/brandsData";
 
-const logoCache = new Map();
-const logoRequests = new Map();
 
-const normalizeName = (value) =>
-  value.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
-
-function findBrandLogo(name) {
-  const key = normalizeName(name);
-
-  if (logoCache.has(key)) {
-    return Promise.resolve(logoCache.get(key));
-  }
-
-  if (logoRequests.has(key)) {
-    return logoRequests.get(key);
-  }
-
-  const request = fetch(
-    `https://logoapi.sh/search?q=${encodeURIComponent(name)}`
-  )
-    .then((response) => {
-      if (!response.ok) throw new Error("Logo lookup failed");
-      return response.json();
-    })
-    .then((data) => {
-      const exactMatch = data.results?.find(
-        (result) =>
-          !result.fuzzy && normalizeName(result.name) === key
-      );
-
-      const logoUrl = exactMatch?.logo ?? null;
-      logoCache.set(key, logoUrl);
-      return logoUrl;
-    })
-    .catch(() => {
-      logoCache.set(key, null);
-      return null;
-    })
-    .finally(() => {
-      logoRequests.delete(key);
-    });
-
-  logoRequests.set(key, request);
-  return request;
-}
+const logoSources = (domain) =>
+  domain
+    ? [
+        `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=128`,
+        `https://www.google.com/s2/favicons?domain=${domain}&sz=128`,
+        `https://icons.duckduckgo.com/ip3/${domain}.ico`,
+      ]
+    : [];
 
 function BrandTile({ brand, duplicate = false }) {
-  const tileRef = useRef(null);
-  const [logoUrl, setLogoUrl] = useState(null);
-  const [imageFailed, setImageFailed] = useState(false);
-
-  useEffect(() => {
-    const element = tileRef.current;
-    if (!element) return;
-
-    let mounted = true;
-
-    const loadLogo = () => {
-      findBrandLogo(brand.name).then((url) => {
-        if (mounted) setLogoUrl(url);
-      });
-    };
-
-    if (
-      typeof window === "undefined" ||
-      !("IntersectionObserver" in window)
-    ) {
-      loadLogo();
-
-      return () => {
-        mounted = false;
-      };
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-
-        observer.disconnect();
-        loadLogo();
-      },
-      { rootMargin: "120px" }
-    );
-
-    observer.observe(element);
-
-    return () => {
-      mounted = false;
-      observer.disconnect();
-    };
-  }, [brand.name]);
+  const sources = logoSources(brand.domain);
+  const [attempt, setAttempt] = useState(0);
+  const logoUrl = sources[attempt];
 
   const initials = brand.name
     .split(/\s+/)
@@ -103,7 +26,6 @@ function BrandTile({ brand, duplicate = false }) {
 
   return (
     <a
-      ref={tileRef}
       href={brand.href}
       tabIndex={duplicate ? -1 : 0}
       aria-label={`Shop ${brand.name}`}
@@ -112,14 +34,15 @@ function BrandTile({ brand, duplicate = false }) {
       }`}
     >
       <span className="grid h-9.5 w-9.5 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#fbf8f4] p-1.5">
-        {logoUrl && !imageFailed ? (
+        {logoUrl ? (
           <img
+            key={logoUrl}
             src={logoUrl}
             alt=""
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            onError={() => setImageFailed(true)}
+            onError={() => setAttempt((a) => a + 1)}
             className="max-h-full max-w-full object-contain"
           />
         ) : (
