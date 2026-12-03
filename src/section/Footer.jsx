@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { contact } from "../constants/data";
 
-/* أيقونات السوشال — SVG خفيفة بلون يورث من currentColor */
+
 function InstagramIcon({ size = 18 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -71,29 +71,37 @@ export default function Footer({ onCategory }) {
     { label: "Contact Us", href: `https://wa.me/${contact.whatsapp}` },
   ];
 
+  const legal = [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
+  ];
+
   const linkCls =
-    "group inline-flex min-h-9 items-center gap-1 text-sm text-white/70 transition duration-300 hover:text-amber-300";
+    "group inline-flex min-h-9 items-center gap-1 text-sm text-white/75 transition duration-300 hover:text-amber-300";
 
   return (
-    <footer className="relative z-10 overflow-hidden bg-neutral-800 text-white">
+    <footer
+      className="relative z-10 overflow-hidden text-white"
+      style={{ background: "linear-gradient(to bottom, #656565 0%, #3d3d3d 30%, #1f1f1f 100%)" }}
+    >
       {/* لمعة خفيفة في الخلفية */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-white/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 rounded-full bg-amber-300/5 blur-3xl"
+        className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 rounded-full bg-amber-300/10 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
         {/* ——— Newsletter ——— */}
-        <div className="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 rounded-[2rem] border border-white/25 bg-white/10 p-6 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.4)] backdrop-blur-md md:flex-row md:items-center md:justify-between md:p-8">
           <div className="max-w-md">
-            <h2 className="font-['Playfair_Display'] text-2xl font-semibold md:text-3xl text-amber-300">
-              Get new arrivals first
+            <h2 className="font-['Playfair_Display'] text-2xl font-semibold md:text-3xl text-white">
+              Get new arrivals <span className="italic text-amber-300">first</span>
             </h2>
-            <p className="mt-2 text-sm text-white/65">
+            <p className="mt-2 text-sm text-white/80">
               New products and exclusive offers. No spam, ever.
             </p>
           </div>
@@ -106,7 +114,7 @@ export default function Footer({ onCategory }) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email"
                 aria-label="Email address"
-                className="min-h-12 w-full rounded-full border border-white/10 bg-white/8 px-5 text-sm outline-none placeholder:text-white/40 focus:border-amber-300/50 focus:ring-2 focus:ring-amber-300/30"
+                className="min-h-12 w-full rounded-full border border-white/25 bg-black/20 px-5 text-sm outline-none placeholder:text-white/40 focus:border-amber-300/50 focus:ring-2 focus:ring-amber-300/30"
               />
               <button
                 type="submit"
@@ -140,16 +148,16 @@ export default function Footer({ onCategory }) {
                 }}
               />
             </a>
-            <p className="mt-4 max-w-xs text-sm leading-6 text-white/60">
+            <p className="mt-4 max-w-xs text-sm leading-6 text-white/70">
               Authentic beauty from the brands you love — delivered across Lebanon.
             </p>
-            <div className="mt-5 flex items-center gap-2 text-sm text-white/55">
+            <div className="mt-5 flex items-center gap-2 text-sm text-white/65">
               <MapPin size={15} className="shrink-0 text-amber-400" />
               <span>Lebanon · 2–5 days · $5 COD</span>
             </div>
             <a
               href={`mailto:${contact.email}`}
-              className="mt-2 inline-flex items-center gap-2 text-sm text-white/55 transition hover:text-amber-300"
+              className="mt-2 inline-flex items-center gap-2 text-sm text-white/65 transition hover:text-amber-300"
             >
               <Mail size={15} className="shrink-0 text-amber-400" />
               {contact.email}
@@ -158,7 +166,7 @@ export default function Footer({ onCategory }) {
 
           {/* Shop */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white">
               Shop
             </h3>
             <ul className="space-y-1">
@@ -185,7 +193,7 @@ export default function Footer({ onCategory }) {
 
           {/* Explore */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white">
               Explore
             </h3>
             <ul className="space-y-1">
@@ -205,7 +213,7 @@ export default function Footer({ onCategory }) {
 
           {/* Company / policies */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white">
               Company
             </h3>
             <ul className="space-y-1">
@@ -226,7 +234,7 @@ export default function Footer({ onCategory }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm leading-6 text-white/55">
+            <p className="mt-5 text-sm leading-6 text-white/65">
               Cash on delivery
               <br />
               Prices in USD ($)
@@ -237,10 +245,10 @@ export default function Footer({ onCategory }) {
 
           {/* Social */}
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white">
               Follow us
             </h3>
-            <p className="mb-4 text-sm text-white/55">
+            <p className="mb-4 text-sm text-white/65">
               New drops, tips &amp; behind the scenes.
             </p>
             <div className="flex items-center gap-3">
@@ -251,7 +259,7 @@ export default function Footer({ onCategory }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={name}
-                  className="footer-social group relative flex h-11 w-11 items-center justify-center rounded-full border border-amber-300/40 bg-amber-300/10 text-amber-300 transition duration-300 hover:border-amber-300 hover:bg-amber-300 hover:text-neutral-950 hover:scale-110 active:scale-95"
+                  className="footer-social group relative flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-amber-300 backdrop-blur transition duration-300 hover:border-amber-300 hover:bg-amber-300 hover:text-neutral-950 hover:scale-110 active:scale-95"
                 >
                   <Icon size={18} />
                 </a>
@@ -261,10 +269,22 @@ export default function Footer({ onCategory }) {
         </div>
 
         {/* ——— Bottom bar ——— */}
-        <div className="flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} Snapaholicshop. All rights reserved.
-          </p>
+        <div className="flex flex-col items-center justify-between gap-5 border-t border-white/15 pt-8 sm:flex-row">
+          <div className="flex flex-col items-center gap-3 sm:items-start">
+            <p className="text-xs text-white/55">
+              © {new Date().getFullYear()} Snapaholicshop. All rights reserved.
+            </p>
+            <nav aria-label="Legal" className="flex items-center gap-4 text-xs">
+              {legal.map((l, i) => (
+                <span key={l.label} className="flex items-center gap-4">
+                  {i > 0 && <span aria-hidden="true" className="h-3 w-px bg-white/25" />}
+                  <a href={l.href} className="text-white/70 transition hover:text-amber-300">
+                    {l.label}
+                  </a>
+                </span>
+              ))}
+            </nav>
+          </div>
 
           {/* شعار على اليمين */}
           <a href="#home" className="order-first sm:order-0" aria-label="Back to top">
